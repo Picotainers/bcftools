@@ -1,12 +1,28 @@
 # bcftools
-Source-built `bcftools` container.
+Source-built `bcftools` container for variant calling, filtering, querying, and manipulating VCF/BCF files.
 
-## how to use
+## Quick Usage
 ```bash
-docker run --rm -v "$(pwd):/data" picotainers/bcftools:latest --help
+docker run --rm docker.io/picotainers/bcftools --help
 ```
 
-## example
+## Usage
+Show help:
 ```bash
-docker run --rm -v "$(pwd):/data" picotainers/bcftools:latest view -H /data/input.vcf
+docker run --rm docker.io/picotainers/bcftools --help
+```
+
+Show version:
+```bash
+docker run --rm docker.io/picotainers/bcftools --version
+```
+
+View variant records from a VCF file:
+```bash
+docker run --rm -v "$(pwd):/data" docker.io/picotainers/bcftools view -H /data/input.vcf
+```
+
+## Building
+```bash
+docker build -t picotainers/bcftools .
 ```

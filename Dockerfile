@@ -2,9 +2,9 @@
 
 FROM debian:bookworm-slim AS builder
 
-ARG BCFTOOLS_VERSION=1.23
-ARG BCFTOOLS_URL=https://github.com/samtools/bcftools/releases/download/1.23/bcftools-1.23.tar.bz2
-ARG BCFTOOLS_SHA256=5acde0ac38f7981da1b89d8851a1a425d1c275e1eb76581925c04ca4252c0778
+ARG BCFTOOLS_VERSION=1.23.1
+ARG BCFTOOLS_URL=https://github.com/samtools/bcftools/releases/download/1.23.1/bcftools-1.23.1.tar.bz2
+ARG BCFTOOLS_SHA256=01899a46f9420cdc1385d52fcfc84cce2806f9c996b787081a90d7dfc85eafa3
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -17,7 +17,7 @@ RUN curl -fsSL "$BCFTOOLS_URL" -o bcftools.tar.bz2 \
     && echo "$BCFTOOLS_SHA256  bcftools.tar.bz2" | sha256sum -c - \
     && tar -xjf bcftools.tar.bz2
 
-WORKDIR /src/bcftools-1.23
+WORKDIR /src/bcftools-1.23.1
 RUN ./configure --disable-libgsl --prefix=/opt/bcftools \
     && make -j2 \
     && make install
