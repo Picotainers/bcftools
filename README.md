@@ -1,12 +1,16 @@
 # bcftools
 Source-built `bcftools` container.
 
-## how to use
+## Quick Usage
 ```bash
-docker run --rm -v "$(pwd):/data" picotainers/bcftools:latest --help
+# Pull the image
+docker pull docker.io/picotainers/bcftools:latest
+
+# Run the tool
+docker run --rm docker.io/picotainers/bcftools:latest --help
 ```
 
-## example
+## Example
 ```bash
-docker run --rm -v "$(pwd):/data" picotainers/bcftools:latest view -H /data/input.vcf
+docker run --rm -v "$(pwd):/data" docker.io/picotainers/bcftools:latest view -H /data/input.vcf
 ```
